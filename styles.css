@@ -1,0 +1,17 @@
+.lr-box { border: 1px solid var(--background-modifier-border); border-radius: 8px; padding: 12px 14px; }
+.lr-big { font-size: 1.4em; font-weight: 600; }
+.lr-lines { margin: 4px 0 8px; color: var(--text-muted); }
+.lr-chart { width: 100%; height: auto; display: block; margin: 6px 0 6px; }
+.lr-label { fill: var(--text-muted); font-size: 13px; }
+.lr-val { fill: var(--text-normal, #dadada); font-size: 13px; font-weight: 600; }
+.lr-bar { fill: var(--interactive-accent); }
+.lr-bar.lr-over { fill: var(--text-warning); }
+.lr-current { stroke: var(--text-success); stroke-width: 2; stroke-dasharray: 5 4; }
+.lr-table { width: 100%; border-collapse: collapse; font-size: var(--font-ui-small); margin-top: 6px; }
+.lr-table th, .lr-table td { padding: 3px 8px; text-align: right; border-bottom: 1px solid var(--background-modifier-border); }
+.lr-table th:first-child, .lr-table td:first-child { text-align: left; }
+.lr-base td { font-weight: 600; }
+.lr-note { color: var(--text-muted); font-size: var(--font-ui-smaller); margin-top: 6px; }
+.lr-errors { color: var(--text-error); font-size: var(--font-ui-smaller); margin-top: 8px; }
+.lp-pro-bar { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.lp-pro-bar button { font-size: var(--font-ui-small); }
