@@ -48,7 +48,7 @@ Revenue needed = take home / (1 - tax) + costs. Billable hours = (52 - weeks off
 
 ## Lowpoint Pro (optional, paid)
 
-The calculator is free and complete. [Lowpoint Pro](https://machinebout.gumroad.com/l/lowpoint-pro-obsidian) (US$12, one time) adds two buttons under each block: **Copy as Markdown** (summary and case table, ready to paste into a pricing note or a proposal) and **Export CSV** (saves the case table next to your note for Excel or Google Sheets). The same key works in Lowpoint Cash Flow, Runway, Break Even and MRR, and includes 6 ready money notes. Without a key the buttons only explain Pro.
+The calculator is free and complete. [Lowpoint Pro](https://machinebout.gumroad.com/l/lowpoint-pro-obsidian) (US$12, one time) adds two buttons under each block: **Copy as Markdown** (summary and case table, ready to paste into a pricing note or a proposal) and **Export CSV** (saves the case table next to your note for Excel or Google Sheets). The same key works in Lowpoint Cash Flow, Runway, Break Even, MRR and Hire, and includes 6 ready money notes. Without a key the buttons only explain Pro.
 
 To turn Pro on, paste your key in Settings > Lowpoint Rate and press Verify.
 
@@ -58,7 +58,7 @@ Everything is calculated in your vault. The plugin collects nothing, has no tele
 
 ## Related
 
-Other free Lowpoint plugins: [Lowpoint Cash Flow](https://community.obsidian.md/plugins/lowpoint-cash-flow) (13 week cash forecast), [Lowpoint Runway](https://community.obsidian.md/plugins/lowpoint-runway) (runway and burn rate), [Lowpoint Break Even](https://community.obsidian.md/plugins/lowpoint-break-even) (break even and pricing), [Lowpoint MRR](https://community.obsidian.md/plugins/lowpoint-mrr) (subscription revenue).
+Other free Lowpoint plugins: [Lowpoint Cash Flow](https://community.obsidian.md/plugins/lowpoint-cash-flow) (13 week cash forecast), [Lowpoint Runway](https://community.obsidian.md/plugins/lowpoint-runway) (runway and burn rate), [Lowpoint Break Even](https://community.obsidian.md/plugins/lowpoint-break-even) (break even and pricing), [Lowpoint MRR](https://community.obsidian.md/plugins/lowpoint-mrr) (subscription revenue), [Lowpoint Hire](https://community.obsidian.md/plugins/lowpoint-hire) (hiring cost).
 
 ## License
 
