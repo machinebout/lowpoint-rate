@@ -46,9 +46,13 @@ Lines starting with `#` and text after ` #` are comments.
 
 Revenue needed = take home / (1 - tax) + costs. Billable hours = (52 - weeks off) x hours per week x billable share. Hourly rate = revenue needed / billable hours. Day rate = hourly rate x hours per day. Tax is a simple flat share of profit, so check your own tax rules.
 
+## What lowers your rate
+
+Under every block the plugin tries each change alone, with the same take home pay: billing 10 points more of your hours, taking 2 fewer weeks off, working 5 more hours a week, and dropping each cost line. Free: how low your best single change brings the hourly rate you need. Pro: which change it is, the full table, and the table in Copy as Markdown.
+
 ## Lowpoint Pro (optional, paid)
 
-The calculator is free and complete. [Lowpoint Pro](https://machinebout.gumroad.com/l/lowpoint-pro-obsidian) (US$12, one time) adds two buttons under each block: **Copy as Markdown** (summary and case table, ready to paste into a pricing note or a proposal) and **Export CSV** (saves the case table next to your note for Excel or Google Sheets). The same key works in Lowpoint Cash Flow, Runway, Break Even, MRR and Hire, and includes 6 ready money notes. Without a key the buttons only explain Pro.
+The calculator is free and complete. [Lowpoint Pro](https://machinebout.gumroad.com/l/lowpoint-pro-obsidian) (US$12, one time) shows **which change lowers your rate most** (the full What lowers your rate table) and adds two buttons under each block: **Copy as Markdown** (summary and case table, ready to paste into a pricing note or a proposal) and **Export CSV** (saves the case table next to your note for Excel or Google Sheets). The same key works in Lowpoint Cash Flow, Runway, Break Even, MRR and Hire, and includes 6 ready money notes. Without a key the buttons only explain Pro.
 
 To turn Pro on, paste your key in Settings > Lowpoint Rate and press Verify.
 

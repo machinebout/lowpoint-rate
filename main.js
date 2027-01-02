@@ -89,6 +89,17 @@ function calc(s0, changes) {
   return r;
 }
 
+// What lowers your rate: each change alone (bill 10 points more, 2 fewer weeks off, 5 more hours a week, drop each cost). Lowest rate first.
+function levers(s) {
+  const out = [];
+  if (s.billable <= 0.9) out.push({ name: "Bill 10 points more of your hours (" + pc(s.billable) + " to " + pc(s.billable + 0.1) + ")", ch: [{ k: "billable", sign: "+", v: 10, pct: true }] });
+  if (s["weeks off"] >= 2) out.push({ name: "Take 2 fewer weeks off", ch: [{ k: "weeks off", sign: "-", v: 2, pct: false }] });
+  out.push({ name: "Work 5 more hours a week", ch: [{ k: "hours per week", sign: "+", v: 5, pct: false }] });
+  s.costs.forEach((c) => { if (c.year > 0) out.push({ name: "Drop " + c.name, ch: [{ k: "expenses", sign: "-", v: c.year, pct: false }] }); });
+  const kk = (x) => (x.r.hourly === null ? Infinity : x.r.hourly);
+  return out.map((x) => ({ name: x.name, r: calc(s, x.ch) })).sort((a, b) => kk(a) - kk(b));
+}
+
 function fmt(n, d) { if (n === null || n === undefined || !isFinite(n)) return "n/a"; d = d || 0; const p = Math.pow(10, d), v = Math.round(Math.abs(n) * p) / p;
   const t = v.toFixed(d).split("."); return (n < 0 && v !== 0 ? "-" : "") + t[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (t[1] ? "." + t[1] : ""); }
 function up(x) { return x === null || x === undefined ? null : Math.ceil(x - 1e-9); }
@@ -130,7 +141,23 @@ function render(src, el, ctx, plugin) {
   const hr = t.createEl("thead").createEl("tr"); tblHead.forEach((x) => hr.createEl("th", { text: x }));
   const tb = t.createEl("tbody"); tblRows.forEach((row, k) => { const tr = tb.createEl("tr", { cls: k === 0 ? "lr-base" : "" }); row.forEach((x) => tr.createEl("td", { text: x })); });
   if (s.costs.length) { const det = box.createEl("details"); det.createEl("summary", { text: "Costs per year (" + cur + fmt(s.expenses) + ")" }); s.costs.forEach((c) => det.createDiv({ cls: "lr-note", text: c.name + ": " + cur + fmt(c.year) })); }
-  proBar(plugin, box, ctx, "rate", () => "**" + head.firstChild.textContent + "**\n\n" + bits.join(" ") + "\n\n" + mdTable(tblHead, tblRows) + "\n",
+  const lv = base.hourly === null ? [] : levers(s);
+  const lvHead = ["Change (alone)", "Hourly", "Day", "Lower by"];
+  const lvRows = lv.map((x) => [x.name, fmt(up(x.r.hourly)), fmt(up(x.r.daily)), fmt(up(base.hourly) - up(x.r.hourly))]);
+  if (lv.length && lv[0].r.hourly !== null && up(lv[0].r.hourly) < up(base.hourly)) {
+    const lb = box.createDiv({ cls: "lr-levers" });
+    lb.createEl("strong", { text: "What lowers your rate" });
+    lb.createDiv({ cls: "lr-levers-head", text: "Your best single change lowers the rate you need from " + cur + fmt(up(base.hourly)) + " to " + cur + fmt(up(lv[0].r.hourly)) + " an hour, with the same take home pay. " + lv.length + " changes tried." });
+    if (plugin && plugin.settings.pro) {
+      const lt = lb.createEl("table", { cls: "lr-table" });
+      const lh = lt.createEl("thead").createEl("tr"); lvHead.forEach((x) => lh.createEl("th", { text: x }));
+      const lbody = lt.createEl("tbody"); lvRows.forEach((row) => { const tr = lbody.createEl("tr"); row.forEach((x) => tr.createEl("td", { text: x })); });
+    } else if (plugin) {
+      const sb = lb.createEl("button", { text: "See which change and all " + lv.length + " (Pro)" });
+      sb.onclick = () => new ProModal(plugin.app, plugin).open();
+    }
+  }
+  proBar(plugin, box, ctx, "rate", () => "**" + head.firstChild.textContent + "**\n\n" + bits.join(" ") + "\n\n" + mdTable(tblHead, tblRows) + "\n" + (lvRows.length ? "\n**What lowers your rate** (each change alone)\n\n" + mdTable(lvHead, lvRows) + "\n" : ""),
     () => csvText(tblHead, cases.map((c) => [c[0], Math.round(c[1].hourly * 100) / 100, Math.round(c[1].daily), Math.round(c[1].hours), Math.round(c[1].revenue), Math.round(c[1].monthly)].concat(base.current ? [c[1].current ? Math.round(c[1].current.takeHome) : ""] : []))));
   box.createDiv({ cls: "lr-note", text: "Revenue needed = take home / (1 - tax) + costs. Billable hours = (52 - weeks off) x hours per week x billable share. Tax is a simple flat share of profit; check your own tax rules." });
   if (p.errors.length) { const er = box.createDiv({ cls: "lr-errors" }); er.createEl("strong", { text: "Lines skipped" }); p.errors.forEach((x) => er.createDiv({ text: "Line " + x })); }
@@ -177,7 +204,7 @@ class ProModal extends obsidian.Modal {
   onOpen() {
     const c = this.contentEl;
     c.createEl("h3", { text: "Lowpoint Pro" });
-    c.createEl("p", { text: "Pro adds Copy as Markdown (summary and tables ready to paste into an update, email or review note) and Export CSV (opens in Excel or Google Sheets) under every Lowpoint block, plus 6 ready money notes. One license key, paid once, works in every Lowpoint plugin (Rate, MRR, Runway, Break Even, Cash Flow)." });
+    c.createEl("p", { text: "Pro shows which change lowers the rate you need most (billable share, weeks off, hours, each cost, one at a time). " + "Pro adds Copy as Markdown (summary and tables ready to paste into an update, email or review note) and Export CSV (opens in Excel or Google Sheets) under every Lowpoint block, plus 6 ready money notes. One license key, paid once, works in every Lowpoint plugin (Rate, MRR, Runway, Break Even, Cash Flow)." });
     const a = c.createEl("a", { text: "Get a license key (paid, US$12)", href: PRO_URL });
     a.setAttr("target", "_blank");
     c.createEl("p", { text: "Already have a key? Paste it here. It is checked once with Gumroad's license service; nothing else is sent." });
@@ -275,4 +302,4 @@ class LowpointRate extends obsidian.Plugin {
 }
 
 module.exports = LowpointRate;
-module.exports._test = { mdTable: mdTable, csvText: csvText, verifyLicense: verifyLicense, parseBlock: parseBlock, calc: calc, template: () => TEMPLATE, parseChanges: parseChanges };
+module.exports._test = { levers: levers, render: render,  mdTable: mdTable, csvText: csvText, verifyLicense: verifyLicense, parseBlock: parseBlock, calc: calc, template: () => TEMPLATE, parseChanges: parseChanges };
